@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школьный турнир по Dota 2 — сетка, расписание, прогнозы</title>
+<meta name="description" content="Школьный турнир по Dota 2: сетка Double Elimination, расписание матчей пн–чт в 20:00 ЕКБ, прогнозы, трансляции на Twitch. Финал 20 декабря.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b11;--panel:#1b2534;--panel2:#131c27;--card:#0d1520;
+  --line:rgba(255,255,255,.09);--txt:#e9f2f9;--muted:#8ea4ba;
+  --cy:#22e3ff;--cy-d:#0b7f99;--win:#41d98a;--lose:#ff5d6c;--gold:#ffc247;
+  --twitch:#9146ff;--max:#4c7dff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.cond{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.6px;margin:0;font-weight:600}
+a{color:var(--cy);text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.bgfx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(34,227,255,.18),transparent 60%),
+  radial-gradient(820px 620px at 92% 6%,rgba(124,60,255,.13),transparent 62%),
+  radial-gradient(760px 520px at 55% 108%,rgba(255,90,60,.09),transparent 60%),
+  linear-gradient(180deg,#070b11,#04070c)}
+.bgfx:after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,11,17,.82);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.mark{width:34px;height:34px;background:linear-gradient(135deg,var(--cy),#0a6f88);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;color:#04222b;font:700 13px Oswald,sans-serif}
+.brand b{font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.8px;line-height:1}
+.brand span{display:block;font-size:10px;color:var(--muted);letter-spacing:1.4px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);font:500 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid transparent;font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn.cy{background:linear-gradient(135deg,var(--cy),#0e91b3);color:#04222b}
+.btn.tw{background:var(--twitch);color:#fff}
+.btn.mx{background:var(--max);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.sm{padding:7px 12px;font-size:11px}
+.hdr .btn{flex-shrink:0}
+@media(max-width:900px){.hdr .btn.tw{display:none}}
+
+/* hero */
+.hero{padding:54px 0 26px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--cy);font:600 11px Oswald,sans-serif;letter-spacing:2.4px;text-transform:uppercase;border:1px solid rgba(34,227,255,.3);background:rgba(34,227,255,.07);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:.98;margin:16px 0 10px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),#8b7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:720px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 12px;border-radius:99px;font-size:12px;color:#cfe0ee}
+.chip b{color:var(--cy)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:26px}
+.cd{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,37,52,.85),rgba(13,21,32,.85));border-radius:14px;padding:16px 18px}
+.cd h4{font-size:12px;color:var(--muted);letter-spacing:1.6px}
+.cd .t{display:flex;gap:10px;margin-top:10px}
+.cd .u{min-width:56px;text-align:center;background:rgba(34,227,255,.08);border:1px solid rgba(34,227,255,.18);border-radius:8px;padding:6px 4px}
+.cd .u b{display:block;font:700 22px Oswald,sans-serif;color:var(--cy)}
+.cd .u i{font-style:normal;font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.cd p{margin:10px 0 0;font-size:12px;color:var(--muted)}
+
+/* strip */
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border:1px solid rgba(34,227,255,.25);background:linear-gradient(90deg,rgba(34,227,255,.12),rgba(34,227,255,.02));border-radius:14px;padding:14px 18px;margin:8px 0 34px}
+.strip .lbl{font:600 12px Oswald,sans-serif;letter-spacing:1.6px;color:var(--cy)}
+.strip .vs{font:600 18px Oswald,sans-serif}
+.strip .when{color:var(--muted);font-size:13px}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--lose);box-shadow:0 0 0 0 rgba(255,93,108,.6);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(255,93,108,0)}100%{box-shadow:0 0 0 0 rgba(255,93,108,0)}}
+
+/* sections */
+section{padding:26px 0 10px}
+.sec-h{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h h2{font-size:clamp(22px,3vw,32px)}
+.sec-h .sub{color:var(--muted);font-size:13px;margin-bottom:3px}
+.sec-h .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(34,227,255,.5),transparent);margin-bottom:9px;min-width:30px}
+
+/* bracket */
+.bk-scroll{overflow-x:auto;padding-bottom:12px}
+.bk-grid{position:relative;display:grid;min-width:1140px;
+  grid-template-columns:repeat(4,minmax(190px,1fr)) minmax(215px,1fr);
+  grid-template-rows:auto minmax(545px,auto) 40px auto minmax(300px,auto);
+  grid-template-areas:"hu1 hu2 hu3 hu4 hg" "u1 u2 u3 u4 gf" "sep sep sep sep gf" "hl1 hl2 hl3 hl4 gf" "l1 l2 l3 l4 gf";
+  column-gap:26px}
+.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.bk-head{font:600 11px Oswald,sans-serif;letter-spacing:1.7px;color:var(--muted);padding:0 4px 8px}
+.bk-cell{position:relative;z-index:1;background:linear-gradient(180deg,rgba(36,47,63,.92),rgba(19,27,38,.92));border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}
+.bk-cell.empty{background:none;border:none}
+.bk-cell.gfcell{background:linear-gradient(180deg,rgba(60,48,20,.75),rgba(24,20,12,.9));border-color:rgba(255,194,71,.3);justify-content:center}
+.bk-slot{flex:1;display:flex;align-items:center}
+.bk-sep{grid-area:sep;display:flex;align-items:center;gap:12px;color:var(--muted);font:600 10px Oswald,sans-serif;letter-spacing:2.4px}
+.bk-sep:before,.bk-sep:after{content:"";height:1px;background:var(--line);flex:1}
+
+.match{width:100%}
+.m-when{font:500 10.5px Inter,sans-serif;color:#9fb4c8;letter-spacing:.3px;padding:0 2px 5px;display:flex;align-items:center;gap:6px}
+.m-when .d{width:5px;height:5px;border-radius:50%;background:var(--cy);opacity:.7}
+.m-when.today{color:var(--cy)}
+.m-box{background:var(--card);border:1px solid rgba(255,255,255,.08);box-shadow:inset 3px 0 0 rgba(34,227,255,.5);
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));transition:.18s}
+.match:hover .m-box{border-color:rgba(34,227,255,.35);box-shadow:inset 3px 0 0 var(--cy),0 6px 20px rgba(0,0,0,.45)}
+.m-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 9px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--txt);text-align:left;cursor:default}
+.m-row:last-child{border-bottom:0}
+.m-row.clickable{cursor:pointer}
+.m-row.clickable:hover{background:rgba(34,227,255,.1)}
+.m-row .nm{flex:1;font:600 12.5px Oswald,sans-serif;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-row .sc{width:22px;text-align:center;font:700 14px Oswald,sans-serif;color:var(--muted);border-left:1px solid rgba(255,255,255,.07);padding-left:6px}
+.m-row.win .nm{color:#fff}
+.m-row.win .sc{color:var(--win)}
+.m-row.lose{opacity:.5}
+.m-row.lose .nm{text-decoration:line-through}
+.m-row.pred .nm{color:var(--cy);font-style:italic;border-bottom:1px dashed rgba(34,227,255,.45)}
+.m-row.picked{background:rgba(34,227,255,.14);box-shadow:inset 0 0 0 1px rgba(34,227,255,.35)}
+.m-row.tbd .nm{color:#6d8299;font-style:italic;font-weight:400;font-size:11.5px}
+.lg{width:22px;height:22px;flex-shrink:0;border-radius:5px;overflow:hidden;display:block;background:#0a0f16}
+.lg svg,.lg img{width:100%;height:100%;display:block;object-fit:cover}
+.m-meta{display:flex;justify-content:space-between;gap:6px;padding:5px 2px 0;font-size:9.5px;color:#7d92a8;letter-spacing:.4px}
+.tag{font:600 9px Oswald,sans-serif;letter-spacing:1.1px;padding:2px 6px;border-radius:4px;border:1px solid}
+.tag.fin{color:#93a7bb;border-color:rgba(255,255,255,.14)}
+.tag.soon{color:var(--cy);border-color:rgba(34,227,255,.35)}
+.tag.live{color:#fff;background:var(--lose);border-color:var(--lose)}
+.tag.today{color:#04222b;background:var(--cy);border-color:var(--cy)}
+.gfcard .m-box{box-shadow:inset 3px 0 0 var(--gold)}
+.gfcard .m-when{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:12px;margin-top:12px}
+.legend i{font-style:normal}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scrollhint{display:none;color:var(--muted);font-size:12px;margin-bottom:8px}
+@media(max-width:1180px){.scrollhint{display:block}}
+
+/* predictions */
+.pred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.pcard{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,37,52,.8),rgba(13,21,32,.9));border-radius:14px;padding:14px}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pcard .ph b{font:600 12px Oswald,sans-serif;letter-spacing:1.1px;color:#cfe0ee}
+.pcard .ph span{font-size:11px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;transition:.15s;text-align:left}
+.opt .lg{width:26px;height:26px}
+.opt span.n{font:600 12px Oswald,sans-serif;letter-spacing:.4px;line-height:1.15}
+.opt:hover:not(:disabled){border-color:rgba(34,227,255,.5);background:rgba(34,227,255,.08)}
+.opt.on{border-color:var(--cy);background:rgba(34,227,255,.16);box-shadow:0 0 0 1px rgba(34,227,255,.3) inset}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:rgba(255,255,255,.07)}
+.bar i{display:block;height:100%}
+.bar i.a{background:linear-gradient(90deg,var(--cy),#0e91b3)}
+.bar i.b{background:linear-gradient(90deg,#8b7bff,#5b4bd6)}
+.pcts{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.pnote{font-size:11px;color:#7d92a8;margin-top:8px}
+.champ{border:1px solid rgba(255,194,71,.28);background:linear-gradient(180deg,rgba(52,42,18,.6),rgba(13,21,32,.9));border-radius:14px;padding:16px}
+.crow{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;background:none;border:0;width:100%;color:var(--txt);text-align:left}
+.crow .lg{width:26px;height:26px}
+.crow .cn{width:150px;font:600 12px Oswald,sans-serif;letter-spacing:.4px}
+.crow .cb{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.crow .cb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8a3d)}
+.crow .cp{width:44px;text-align:right;font:600 12px Oswald,sans-serif;color:var(--gold)}
+.crow.on .cn{color:var(--gold)}
+.crow.on .cb{box-shadow:0 0 0 1px rgba(255,194,71,.5)}
+.pickinfo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px;color:#cfe0ee;background:rgba(255,255,255,.04)}
+.pill b{color:var(--cy)}
+
+/* schedule */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:820px;background:rgba(13,21,32,.75)}
+th{font:600 10.5px Oswald,sans-serif;letter-spacing:1.5px;color:var(--muted);text-align:left;padding:12px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(34,227,255,.05)}
+.t-team{display:flex;align-items:center;gap:8px}
+.t-team .lg{width:20px;height:20px}
+.sc-b{font:700 14px Oswald,sans-serif;color:var(--cy)}
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.fbtn{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:99px;padding:7px 14px;font:600 11px Oswald,sans-serif;letter-spacing:1.2px;cursor:pointer}
+.fbtn.on{color:#04222b;background:var(--cy);border-color:var(--cy)}
+.note{border-left:3px solid var(--cy);background:rgba(34,227,255,.06);padding:12px 14px;border-radius:0 10px 10px 0;color:#c6d8e7;font-size:13px;margin-top:14px}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.tcard{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,37,52,.8),rgba(13,21,32,.9));border-radius:14px;padding:16px;transition:.18s}
+.tcard:hover{transform:translateY(-2px);border-color:rgba(34,227,255,.3)}
+.tcard .th{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tcard .th .lg{width:46px;height:46px;border-radius:9px}
+.tcard .th b{font:600 16px Oswald,sans-serif;letter-spacing:.5px;display:block}
+.st{font:600 9.5px Oswald,sans-serif;letter-spacing:1.2px;padding:3px 8px;border-radius:99px;border:1px solid;display:inline-block;margin-top:4px}
+.st.up{color:var(--cy);border-color:rgba(34,227,255,.4)}
+.st.low{color:var(--gold);border-color:rgba(255,194,71,.4)}
+.st.out{color:#8b9db0;border-color:rgba(255,255,255,.15)}
+.plist{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.plist li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#c6d8e7;border-bottom:1px dashed rgba(255,255,255,.06);padding-bottom:4px}
+.plist li span:last-child{color:var(--cy);font:600 12px Oswald,sans-serif}
+.tstat{display:flex;gap:14px;margin-top:12px;font-size:11px;color:var(--muted)}
+.tstat b{display:block;font:700 17px Oswald,sans-serif;color:var(--txt)}
+
+/* stream */
+.stream{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+@media(max-width:860px){.stream{grid-template-columns:1fr}}
+.scard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(13,21,32,.85)}
+.scard .body{padding:18px}
+.tw-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tw-head .dot{width:10px;height:10px;border-radius:50%;background:var(--twitch)}
+.player{position:relative;padding-top:56.25%;background:#0a0f16 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'><rect width='16' height='9' fill='%230a0f16'/></svg>");background-size:cover}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;background:radial-gradient(600px 300px at 50% 40%,rgba(145,70,255,.25),transparent 70%)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.day{width:42px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;font:600 11px Oswald,sans-serif;letter-spacing:1px}
+.day.on{background:rgba(34,227,255,.15);border-color:rgba(34,227,255,.45);color:var(--cy)}
+.day.off{opacity:.35}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;color:var(--muted);font-size:12px}
+footer .fl{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--cy);color:#04222b;font:600 12px Oswald,sans-serif;letter-spacing:1px;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <div class="brand"><div class="mark">D2</div><div><b>Школьный турнир</b><span>DOTA 2 · WINTER 2026</span></div></div>
+    <nav class="nav">
+      <a href="#bracket">Сетка</a><a href="#predict">Прогнозы</a><a href="#schedule">Расписание</a>
+      <a href="#teams">Команды</a><a href="#results">Результаты</a><a href="#stream">Трансляция</a>
+    </nav>
+    <a class="btn tw sm" href="https://www.twitch.tv/werplish" target="_blank" rel="noopener">Twitch</a>
+    <a class="btn mx sm" href="https://max.ru/join/UC0nQnoB41VLLnhGnPRVs_P9Y1Xfb6B3X7ge2IMW6N0" target="_blank" rel="noopener">MAX</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="top">
+    <span class="kicker">● Double Elimination · 8 команд · BO3</span>
+    <h1>Школьный турнир<br><em>по Dota 2</em></h1>
+    <p class="lead">Восемь команд, верхняя и нижняя сетки, один матч в игровой день. Все игры идут в прямом эфире на Twitch, каждый игровой день (пн–чт) в <b>20:00 по Екатеринбургу</b>. Гранд-финал — <b>20 декабря</b>.</p>
+    <div class="chips">
+      <span class="chip">Формат: <b>Double Elimination</b></span>
+      <span class="chip">Все матчи: <b>BO3</b></span>
+      <span class="chip">Игровые дни: <b>пн · вт · ср · чт</b></span>
+      <span class="chip">Старт эфира: <b>20:00 ЕКБ</b></span>
+      <span class="chip">Гранд-финал: <b>20.12</b></span>
+      <span class="chip">Пт–вс: <b>без матчей</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn tw" href="https://www.twitch.tv/werplish" target="_blank" rel="noopener">▶ Смотреть на Twitch</a>
+      <a class="btn mx" href="https://max.ru/join/UC0nQnoB41VLLnhGnPRVs_P9Y1Xfb6B3X7ge2IMW6N0" target="_blank" rel="noopener">Вся инфа о турнире в MAX</a>
+      <a class="btn ghost" href="#predict">Сделать прогнозы</a>
+    </div>
+    <div class="cds">
+      <div class="cd"><h4>До ближайшего матча</h4><div class="t" id="cdNext"></div><p id="cdNextTxt"></p></div>
+      <div class="cd"><h4>До гранд-финала · 20 декабря, 20:00 ЕКБ</h4><div class="t" id="cdFinal"></div><p>Финальный день турнира. Эфир на Twitch.</p></div>
+    </div>
+  </section>
+
+  <div class="strip" id="strip"></div>
+
+  <section id="bracket">
+    <div class="sec-h"><h2>Турнирная сетка</h2><span class="sub">даты и время — ЕКБ (UTC+5)</span><span class="line"></span>
+      <a class="btn ghost sm" href="#predict">Прогнозы →</a></div>
+    <p class="scrollhint">← прокрути сетку по горизонтали →</p>
+    <div class="bk-scroll"><div class="bk-grid" id="bkGrid"><svg class="wires" id="wires"></svg></div></div>
+    <div class="legend">
+      <i><span class="sw" style="background:var(--win)"></span>победа</i>
+      <i><span class="sw" style="background:var(--lose);opacity:.6"></span>поражение / вылет из верхней сетки</i>
+      <i><span class="sw" style="background:var(--cy)"></span>твой прогноз (пунктир)</i>
+      <i>Проигравший полуфинала верхней сетки падает в нижнюю сетку</i>
+      <i>Кликни по команде в предстоящем матче — сделаешь прогноз</i>
+    </div>
+  </section>
+
+  <section id="predict">
+    <div class="sec-h"><h2>Прогнозы</h2><span class="sub">на матчи и на чемпиона</span><span class="line"></span></div>
+    <div class="pickinfo">
+      <span class="pill">Сделано прогнозов: <b id="pickCount">0/8</b></span>
+      <span class="pill">Твой чемпион по сетке: <b id="myChamp">—</b></span>
+      <button class="btn ghost sm" id="resetPicks">Сбросить мои прогнозы</button>
+      <span class="pill" style="border-style:dashed">Прогнозы хранятся только в твоём браузере</span>
+    </div>
+    <div class="pred-grid" id="predList"></div>
+    <div style="height:14px"></div>
+    <div class="champ">
+      <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:22px">Кто возьмёт турнир?</h2><span class="sub">голосование зрителей</span><span class="line"></span></div>
+      <div id="champPoll"></div>
+      <p class="pnote">Проценты — демо-голоса сообщества + твой голос. Приём прогнозов на матч закрывается в момент его старта (20:00 ЕКБ).</p>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="sec-h"><h2>Расписание матчей</h2><span class="sub">по одной игре в день, пн–чт, 20:00 ЕКБ</span><span class="line"></span></div>
+    <div class="filters">
+      <button class="fbtn on" data-filter="all">Все</button>
+      <button class="fbtn" data-filter="done">Сыгранные</button>
+      <button class="fbtn" data-filter="next">Предстоящие</button>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Дата</th><th>День</th><th>Время</th><th>Стадия</th><th>Матч</th><th>Счёт</th><th>Формат</th><th>Эфир</th></tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table></div>
+    <div class="note"><b>Игровое окно:</b> понедельник–четверг, один матч в день в 20:00 по Екатеринбургу. Пятница, суббота и воскресенье — без игр. <b>Исключение:</b> гранд-финал 20 декабря (воскресенье) — отдельный финальный день турнира.</div>
+  </section>
+
+  <section id="teams">
+    <div class="sec-h"><h2>Команды и составы</h2><span class="sub">MMR игроков из заявочных карточек</span><span class="line"></span></div>
+    <div class="teams" id="teamsGrid"></div>
+  </section>
+
+  <section id="results">
+    <div class="sec-h"><h2>Сыгранные матчи</h2><span class="sub">результаты</span><span class="line"></span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Дата</th><th>Стадия</th><th>Матч</th><th>Счёт</th><th>Победитель</th></tr></thead>
+      <tbody id="resBody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="stream">
+    <div class="sec-h"><h2>Трансляция и связь</h2><span class="sub">каждый игровой день в 20:00 ЕКБ</span><span class="line"></span></div>
+    <div class="stream">
+      <div class="scard">
+        <div class="player" id="player"></div>
+        <div class="body">
+          <div class="tw-head"><span class="dot"></span><b class="cond">twitch.tv/werplish</b></div>
+          <p style="margin:0;color:var(--muted);font-size:13px">Все матчи турнира проходят в прямом эфире на Twitch. Стримы каждый игровой день в 20:00 по Екатеринбургу.</p>
+          <div class="days">
+            <div class="day on">ПН</div><div class="day on">ВТ</div><div class="day on">СР</div><div class="day on">ЧТ</div>
+            <div class="day off">ПТ</div><div class="day off">СБ</div><div class="day off">ВС</div>
+          </div>
+          <div style="margin-top:14px"><a class="btn tw" href="https://www.twitch.tv/werplish" target="_blank" rel="noopener">Открыть канал</a></div>
+        </div>
+      </div>
+      <div class="scard"><div class="body">
+        <div class="tw-head"><span class="dot" style="background:var(--max)"></span><b class="cond">Канал турнира в MAX</b></div>
+        <p style="color:var(--muted);font-size:13px">Регламент, заявки составов, расписание, замены и все новости турнира — в канале в мессенджере MAX.</p>
+        <a class="btn mx" href="https://max.ru/join/UC0nQnoB41VLLnhGnPRVs_P9Y1Xfb6B3X7ge2IMW6N0" target="_blank" rel="noopener">Присоединиться к каналу</a>
+        <div class="note" style="margin-top:16px">Финал турнира — <b>20 декабря</b>, 20:00 ЕКБ, в прямом эфире.</div>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fl">
+    <a href="https://www.twitch.tv/werplish" target="_blank" rel="noopener">Twitch · werplish</a>
+    <a href="https://max.ru/join/UC0nQnoB41VLLnhGnPRVs_P9Y1Xfb6B3X7ge2IMW6N0" target="_blank" rel="noopener">Канал в MAX</a>
+    <a href="#bracket">Сетка</a><a href="#schedule">Расписание</a><a href="#predict">Прогнозы</a>
+  </div>
+  <div>Неофициальный школьный турнир по Dota 2. Dota 2 — торговая марка Valve Corporation. Прогнозы и голоса зрителей на сайте демонстрационные и сохраняются локально в браузере.</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== ДАННЫЕ ТУРНИРА (правь тут) ================== */
+const TWITCH = "https://www.twitch.tv/werplish";
+
+const LOGOS = {
+budka:`<svg viewBox="0 0 48 48"><path d="M24 4 45 21v23H3V21Z" fill="#f4611e"/><path d="M24 4 45 21H3Z" fill="#ff8a3d"/><path d="M24 17c-5 0-9 4-9 9v18h18V26c0-5-4-9-9-9Z" fill="#40100a"/><g fill="#ffe6c9"><circle cx="18" cy="31" r="3.4"/><circle cx="30" cy="31" r="3.4"/><rect x="18" y="28" width="12" height="6" rx="3"/></g></svg>`,
+teen:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#0b2f6b"/><circle cx="24" cy="19" r="9" fill="#38bdf8"/><path d="M24 10 18 22h5l-3 10 12-14h-6l4-8Z" fill="#f0f9ff"/><rect x="6" y="37" width="36" height="8" rx="2" fill="#1d4ed8"/><text x="24" y="43.5" font-size="6" fill="#e0f2fe" text-anchor="middle" font-family="Arial">TEEN</text></svg>`,
+aida:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0a0a0c" stroke="#9aa4b2" stroke-width="2"/><text x="24" y="27" font-size="12" fill="#e8eef6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">АЙДА</text><text x="24" y="37" font-size="6.5" fill="#9aa4b2" text-anchor="middle" font-family="Arial">TEAM</text></svg>`,
+gazyava:`<svg viewBox="0 0 48 48"><path d="M24 3 43 9v20c0 9-8 14-19 16C13 43 5 38 5 29V9Z" fill="#0e1a24"/><path d="M24 3 43 9v20c0 9-8 14-19 16Z" fill="#22d3ee" opacity=".85"/><path d="M24 3 5 9v20c0 9 8 14 19 16Z" fill="#ef4444" opacity=".85"/><g fill="#0b1116"><circle cx="16" cy="20" r="4"/><circle cx="24" cy="18" r="4.5"/><circle cx="32" cy="20" r="4"/><path d="M9 34c0-5 4-8 7-8s7 3 7 8Z"/><path d="M17 34c0-6 3.5-9 7-9s7 3 7 9Z"/><path d="M25 34c0-5 4-8 7-8s7 3 7 8Z"/></g></svg>`,
+anime:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#2b0f4a"/><path d="M12 18 10 7l10 6Zm24 0 2-11-10 6Z" fill="#f472b6"/><circle cx="24" cy="26" r="13" fill="#fbcfe8"/><path d="M11 18c4-6 22-6 26 0Z" fill="#ef4444"/><circle cx="19" cy="26" r="2.4" fill="#3b0764"/><circle cx="29" cy="26" r="2.4" fill="#3b0764"/><path d="M21 32c2 2 4 2 6 0" stroke="#3b0764" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+radiance:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#3b1004"/><g stroke="#f59e0b" stroke-width="2"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></g><circle cx="24" cy="24" r="10" fill="#f97316"/><path d="M24 12l3 12-3 12-3-12Z" fill="#fde68a"/><rect x="18" y="23" width="12" height="3" rx="1.5" fill="#fde68a"/></svg>`,
+t322:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#111827" stroke="#4b5563" stroke-width="2"/><text x="24" y="31" font-size="17" font-weight="bold" fill="#e5e7eb" text-anchor="middle" font-family="Arial">322</text></svg>`,
+puli:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#0b1220"/><g fill="#fbbf24"><path d="M16 10c3 0 5 4 5 8v10h-10V18c0-4 2-8 5-8Z"/><path d="M32 10c3 0 5 4 5 8v10H27V18c0-4 2-8 5-8Z"/></g><g fill="#94a3b8"><rect x="11" y="28" width="10" height="10" rx="2"/><rect x="27" y="28" width="10" height="10" rx="2"/></g><path d="M24 44c2 0 3-1.5 3-3s-3-5-3-5-3 3.5-3 5 1 3 3 3Z" fill="#22d3ee"/></svg>`
+};
+
+/* img: 'путь/к/логотипу.png' — подставь свой файл, если хочешь заменить SVG */
+const TEAMS = {
+  budka:{name:"БУДКА TEAM",img:"",players:[["broken hero",2700],["w1nq",1000],["loovchik",2600],["fortkol",1300],["gráce",3300]]},
+  teen:{name:"TEEN SPIRIT",img:"",players:[["thesixthcrowww@_@",0],["energ1z1ng",0],["narcoz",0],["w1wxdg..//",0],["akka",0]]},
+  aida:{name:"TEAM АЙДА",img:"",players:[["Beforce",2000],["uttoxnton",1500],["Popera",0],["Moonly",0],["darklight",0]]},
+  gazyava:{name:"GAZYAVA BROTHERS",img:"",players:[["чикенмак",4500],["wqld3mar",3400],["илюха67",3100],["zxctryghoul",2100],["КОШАКОБРЫГАН",2000]]},
+  anime:{name:"ANIME BRIGADA",img:"",players:[["t1wenk3",3400],["byehoes",3200],["hostage of perfection",2700],["БРАТ СПИДА",2500],["K2cd",1100]]},
+  radiance:{name:"TEAM RADIANCE",img:"",players:[["ProfitRoline",4300],["papanta",3100],["verity",2400],["Cube",1300],["Mellstroy",1000]]},
+  t322:{name:"322",img:"",players:[]},
+  puli:{name:"ПОТНЫЕ ПУЛИ",img:"",players:[]}
+};
+
+const T=(id)=>({t:"team",id});
+const W=(m)=>({t:"w",m});
+const L=(m)=>({t:"l",m});
+
+/* res: {sa,sb,w} — sa/sb = null, если счёт не опубликован */
+const MATCHES = [
+ {id:"QF1",side:"U",col:1,short:"1/4 #1",stage:"1/4 финала",date:"2026-11-26T20:00:00+05:00",bo:3,a:T("teen"),b:T("budka"),res:{sa:0,sb:2,w:"budka"},votes:{a:37,b:71}},
+ {id:"QF2",side:"U",col:1,short:"1/4 #2",stage:"1/4 финала",date:"2026-11-30T20:00:00+05:00",bo:3,a:T("aida"),b:T("gazyava"),res:{sa:0,sb:2,w:"gazyava"},votes:{a:24,b:96}},
+ {id:"QF3",side:"U",col:1,short:"1/4 #3",stage:"1/4 финала",date:"2026-12-01T20:00:00+05:00",bo:3,a:T("anime"),b:T("radiance"),res:{sa:0,sb:2,w:"radiance"},votes:{a:58,b:63}},
+ {id:"QF4",side:"U",col:1,short:"1/4 #4",stage:"1/4 финала",date:"2026-12-02T20:00:00+05:00",bo:3,a:T("t322"),b:T("puli"),res:{sa:0,sb:2,w:"puli"},votes:{a:31,b:88}},
+ {id:"LB1A",side:"L",col:1,short:"НС Р1 #1",stage:"Нижняя сетка · раунд 1",date:"2026-12-03T20:00:00+05:00",bo:3,a:T("aida"),b:T("teen"),res:{sa:null,sb:null,w:"teen"}},
+ {id:"LB1B",side:"L",col:1,short:"НС Р1 #2",stage:"Нижняя сетка · раунд 1",date:"2026-12-07T20:00:00+05:00",bo:3,a:T("anime"),b:T("t322"),res:{sa:null,sb:null,w:"anime"}},
+ {id:"SF1",side:"U",col:2,short:"ПФ ВС #1",stage:"Полуфинал верхней сетки",date:"2026-12-08T20:00:00+05:00",bo:3,a:W("QF1"),b:W("QF2"),res:null,votes:{a:64,b:103}},
+ {id:"SF2",side:"U",col:2,short:"ПФ ВС #2",stage:"Полуфинал верхней сетки",date:"2026-12-09T20:00:00+05:00",bo:3,a:W("QF3"),b:W("QF4"),res:null,votes:{a:79,b:74}},
+ {id:"LB2A",side:"L",col:2,short:"НС Р2 #1",stage:"Нижняя сетка · раунд 2",date:"2026-12-10T20:00:00+05:00",bo:3,a:W("LB1A"),b:L("SF2"),res:null},
+ {id:"LB2B",side:"L",col:2,short:"НС Р2 #2",stage:"Нижняя сетка · раунд 2",date:"2026-12-14T20:00:00+05:00",bo:3,a:W("LB1B"),b:L("SF1"),res:null},
+ {id:"LBSF",side:"L",col:3,short:"ПФ НС",stage:"Полуфинал нижней сетки",date:"2026-12-15T20:00:00+05:00",bo:3,a:W("LB2A"),b:W("LB2B"),res:null},
+ {id:"UBF",side:"U",col:3,short:"Финал ВС",stage:"Финал верхней сетки",date:"2026-12-16T20:00:00+05:00",bo:3,a:W("SF1"),b:W("SF2"),res:null},
+ {id:"LBF",side:"L",col:4,short:"Финал НС",stage:"Финал нижней сетки",date:"2026-12-17T20:00:00+05:00",bo:3,a:W("LBSF"),b:L("UBF"),res:null},
+ {id:"GF",side:"G",col:5,short:"Гранд-финал",stage:"Гранд-финал",date:"2026-12-20T20:00:00+05:00",bo:3,a:W("UBF"),b:W("LBF"),res:null,votes:{a:0,b:0}}
+];
+const M = Object.fromEntries(MATCHES.map(m=>[m.id,m]));
+const CHAMP_BASE = {gazyava:186,radiance:132,budka:104,puli:88,anime:57,teen:41};
+
+/* ================== УТИЛИТЫ ================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD=["вс","пн","вт","ср","чт","пт","сб"];
+const startOf=m=>new Date(m.date).getTime();
+const isLive=m=>{const n=Date.now(),s=startOf(m);return !m.res&&n>=s&&n<s+3*36e5;};
+const isLocked=m=>Date.now()>=startOf(m);
+function dparts(m){const[d,t]=m.date.split("T");const[Y,Mo,Da]=d.split("-");
+  return{dd:Da,mm:Mo,yy:Y.slice(2),wd:WD[new Date(+Y,+Mo-1,+Da).getUTCDay()],time:t.slice(0,5)};}
+const fmtShort=m=>{const p=dparts(m);return `${p.dd}.${p.mm} · ${p.wd} · ${p.time}`;};
+const fmtFull=m=>{const p=dparts(m);return `${p.dd}.${p.mm}.${p.yy}`;};
+const isToday=m=>{const p=dparts(m),n=new Date(Date.now()+5*36e5);
+  return +p.dd===n.getUTCDate()&&+p.mm===n.getUTCMonth()+1;};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("d2school."+k))??d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem("d2school."+k,JSON.stringify(v))}catch(e){}}};
+let picks=store.get("picks",{}), champVote=store.get("champ",null), filter="all";
+
+/* ================== ЛОГИКА СЕТКИ ================== */
+function winnerOf(m,pred=true){
+  if(m.res&&m.res.w)return{id:m.res.w,predicted:false};
+  if(pred&&picks[m.id]){const[a,b]=participants(m);
+    if([a&&a.id,b&&b.id].includes(picks[m.id]))return{id:picks[m.id],predicted:true};}
+  return null;
+}
+function loserOf(m){
+  const w=winnerOf(m);if(!w)return null;
+  const[a,b]=participants(m);if(!a||!b)return null;
+  const l=a.id===w.id?b:a;
+  return{id:l.id,predicted:w.predicted||l.predicted};
+}
+function resolveSlot(s){return s.t==="team"?{id:s.id,predicted:false}:s.t==="w"?winnerOf(M[s.m]):loserOf(M[s.m]);}
+function participants(m){return[resolveSlot(m.a),resolveSlot(m.b)];}
+function placeholder(s){return s.t==="team"?"TBD":(s.t==="w"?"Победитель ":"Проигравший ")+M[s.m].short;}
+function cleanup(){for(let i=0;i<3;i++)MATCHES.forEach(m=>{
+  if(!picks[m.id])return;const[a,b]=participants(m);
+  if(![a&&a.id,b&&b.id].includes(picks[m.id]))delete picks[m.id];});}
+function losses(id){return MATCHES.filter(m=>m.res&&m.res.w!==id&&[m.a,m.b].some(s=>s.t==="team"&&s.id===id)).length;}
+function statusOf(id){const l=losses(id);return l>=2?["out","Выбыла"]:l===1?["low","Нижняя сетка"]:["up","Верхняя сетка"];}
+function logo(id){const t=TEAMS[id];return `<span class="lg">${t.img?`<img src="${esc(t.img)}" alt="">`:LOGOS[id]}</span>`;}
+function avgMMR(id){const p=TEAMS[id].players.filter(x=>x[1]>0);return p.length?Math.round(p.reduce((s,x)=>s+x[1],0)/p.length):0;}
+function baseVotes(m,a,b){
+  if(m.votes&&(m.votes.a||m.votes.b))return{...m.votes};
+  let h=2166136261;const s=m.id+a+b;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  const total=140+(h%260),pa=32+((h>>9)%37),va=Math.round(total*pa/100);
+  return{a:va,b:total-va};
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1600);}
+
+/* ================== СЕТКА ================== */
+const COLS={U:[{k:1,h:"1/4 финала",ids:["QF1","QF2","QF3","QF4"]},{k:2,h:"Полуфинал",ids:["SF1","SF2"]},
+               {k:3,h:"Финал верхней сетки",ids:["UBF"]},{k:4,h:"",ids:[]}],
+            L:[{k:1,h:"Раунд 1",ids:["LB1A","LB1B"]},{k:2,h:"Раунд 2",ids:["LB2A","LB2B"]},
+               {k:3,h:"Полуфинал нижней сетки",ids:["LBSF"]},{k:4,h:"Финал нижней сетки",ids:["LBF"]}]};
+
+function matchHTML(id){
+  const m=M[id],[a,b]=participants(m),fin=!!m.res,can=!fin&&a&&b&&!isLocked(m);
+  const row=(side,r)=>{
+    const win=fin&&r&&m.res.w===r.id, lose=fin&&r&&m.res.w!==r.id;
+    const sc=fin?(m.res.sa==null?"–":(side==="a"?m.res.sa:m.res.sb)):"–";
+    const cls=["m-row",win?"win":"",lose?"lose":"",r&&r.predicted?"pred":"",!r?"tbd":"",
+               can?"clickable":"",picks[m.id]&&r&&picks[m.id]===r.id?"picked":""].filter(Boolean).join(" ");
+    const attrs=can?` data-pick="${m.id}" data-team="${r.id}"`:" disabled";
+    return `<button type="button" class="${cls}"${attrs}>${r?logo(r.id):'<span class="lg"></span>'}
+      <span class="nm">${esc(r?TEAMS[r.id].name:placeholder(side==="a"?m.a:m.b))}</span><span class="sc">${sc}</span></button>`;
+  };
+  const tag=isLive(m)?'<span class="tag live">LIVE</span>':fin?'<span class="tag fin">Сыгран</span>':
+            isToday(m)?'<span class="tag today">Сегодня</span>':'<span class="tag soon">Скоро</span>';
+  const note=fin&&m.res.sa==null?" · счёт уточняется":"";
+  return `<div class="match ${m.id==="GF"?"gfcard":""}" data-match="${m.id}">
+    <div class="m-when ${isToday(m)?"today":""}"><span class="d"></span>${fmtShort(m)} ЕКБ</div>
+    <div class="m-box">${row("a",a)}${row("b",b)}</div>
+    <div class="m-meta"><span>${m.short} · BO${m.bo}${note}</span>${tag}</div></div>`;
+}
+function renderBracket(){
+  const g=$("#bkGrid");
+  let html='<svg class="wires" id="wires"></svg>';
+  COLS.U.forEach(c=>{
+    html+=`<div class="bk-head" style="grid-area:hu${c.k}">${c.h}</div>`;
+    html+=`<div class="bk-cell ${c.ids.length?"":"empty"}" style="grid-area:u${c.k}">`+
+      c.ids.map(id=>`<div class="bk-slot">${matchHTML(id)}</div>`).join("")+`</div>`;
+  });
+  html+=`<div class="bk-head" style="grid-area:hg">Гранд-финал · 20 декабря</div>`;
+  html+=`<div class="bk-cell gfcell" style="grid-area:gf"><div class="bk-slot">${matchHTML("GF")}</div></div>`;
+  html+=`<div class="bk-sep">Нижняя сетка</div>`;
+  COLS.L.forEach(c=>{
+    html+=`<div class="bk-head" style="grid-area:hl${c.k}">${c.h}</div>`;
+    html+=`<div class="bk-cell" style="grid-area:l${c.k}">`+
+      c.ids.map(id=>`<div class="bk-slot">${matchHTML(id)}</div>`).join("")+`</div>`;
+  });
+  g.innerHTML=html;
+  requestAnimationFrame(drawWires);
+}
+function drawWires(){
+  const g=$("#bkGrid"),svg=$("#wires");if(!g||!svg)return;
+  const gr=g.getBoundingClientRect(),W=g.clientWidth,H=g.clientHeight;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const box=id=>{const el=g.querySelector(`[data-match="${id}"] .m-box`);if(!el)return null;
+    const r=el.getBoundingClientRect();return{l:r.left-gr.left,r:r.right-gr.left,y:r.top-gr.top+r.height/2};};
+  let p="";
+  MATCHES.forEach(m=>["a","b"].forEach(side=>{
+    const s=m[side];if(s.t!=="w")return;
+    const from=box(s.m),to=box(m.id);if(!from||!to)return;
+    const mx=(from.r+to.l)/2, done=!!M[s.m].res;
+    p+=`<path d="M${from.r} ${from.y} H${mx} V${to.y} H${to.l}" fill="none" stroke="${done?"#22e3ff":"#ffffff"}" stroke-opacity="${done?.55:.22}" stroke-width="2" stroke-linecap="round"/>`;
+  }));
+  svg.innerHTML=p;
+}
+
+/* ================== ПРОГНОЗЫ ================== */
+function predCardHTML(m){
+  const[a,b]=participants(m),known=a&&b,locked=isLocked(m);
+  const v=known?baseVotes(m,a.id,b.id):{a:0,b:0};
+  const my=picks[m.id];const va=v.a+(my===a?.id?1:0),vb=v.b+(my===b?.id?1:0);
+  const tot=va+vb||1,pa=Math.round(va/tot*100),pb=100-pa;
+  const opt=r=>{
+    const dis=!known||locked;
+    return `<button class="opt ${my&&r&&my===r.id?"on":""}" ${dis?"disabled":`data-pick="${m.id}" data-team="${r.id}"`}>
+      ${r?logo(r.id):'<span class="lg"></span>'}<span class="n">${esc(r?TEAMS[r.id].name:placeholder(m.a))}</span></button>`;
+  };
+  const optB=r=>{const dis=!known||locked;
+    return `<button class="opt ${my&&r&&my===r.id?"on":""}" ${dis?"disabled":`data-pick="${m.id}" data-team="${r.id}"`}>
+      ${r?logo(r.id):'<span class="lg"></span>'}<span class="n">${esc(r?TEAMS[r.id].name:placeholder(m.b))}</span></button>`;};
+  const status=isLive(m)?'<span class="tag live">LIVE</span>':locked?'<span class="tag fin">Закрыт</span>':
+    isToday(m)?'<span class="tag today">Сегодня</span>':'<span class="tag soon">Открыт</span>';
+  const note=!known?"Соперник определится после предыдущего матча — выбери победителя выше по сетке.":
+    locked?"Приём прогнозов закрыт — матч начался.":my?"Твой прогноз сохранён ✓":"Выбери победителя матча";
+  return `<div class="pcard">
+    <div class="ph"><b>${m.stage}</b>${status}</div>
+    <div class="ph" style="margin-top:-6px"><span>${fmtFull(m)} · ${dparts(m).wd} · ${dparts(m).time} ЕКБ · BO${m.bo}</span></div>
+    <div class="opts">${opt(a)}${optB(b)}</div>
+    ${known?`<div class="bar"><i class="a" style="width:${pa}%"></i><i class="b" style="width:${pb}%"></i></div>
+      <div class="pcts"><span>${pa}%</span><span>${tot} прогнозов</span><span>${pb}%</span></div>`:""}
+    <div class="pnote">${note}</div></div>`;
+}
+function renderPredict(){
+  $("#predList").innerHTML=MATCHES.filter(m=>!m.res).map(predCardHTML).join("");
+  const total=MATCHES.filter(m=>!m.res).length;
+  $("#pickCount").textContent=`${Object.keys(picks).filter(k=>!M[k].res).length}/${total}`;
+  const c=winnerOf(M.GF);$("#myChamp").textContent=c?TEAMS[c.id].name:"—";
+}
+function renderChamp(){
+  const alive=Object.keys(TEAMS).filter(id=>losses(id)<2);
+  const counts=Object.fromEntries(alive.map(id=>[id,(CHAMP_BASE[id]||30)+(champVote===id?1:0)]));
+  const tot=Object.values(counts).reduce((a,b)=>a+b,0)||1;
+  $("#champPoll").innerHTML=alive.sort((a,b)=>counts[b]-counts[a]).map(id=>{
+    const p=Math.round(counts[id]/tot*100);
+    return `<button class="crow ${champVote===id?"on":""}" data-champ="${id}">${logo(id)}
+      <span class="cn">${esc(TEAMS[id].name)}</span><span class="cb"><i style="width:${p}%"></i></span>
+      <span class="cp">${p}%</span></button>`;}).join("");
+}
+
+/* ================== РАСПИСАНИЕ / РЕЗУЛЬТАТЫ / КОМАНДЫ ================== */
+function nameCell(r,slot){return `<span class="t-team">${r?logo(r.id):'<span class="lg"></span>'}
+  <span style="${r&&r.predicted?"color:var(--cy);font-style:italic":""}">${esc(r?TEAMS[r.id].name:placeholder(slot))}</span></span>`;}
+function renderSchedule(){
+  const rows=MATCHES.filter(m=>filter==="all"||(filter==="done"?m.res:!m.res)).map(m=>{
+    const[a,b]=participants(m),p=dparts(m);
+    const sc=m.res?(m.res.sa==null?'<span style="color:var(--muted)">счёт уточняется</span>':`<span class="sc-b">${m.res.sa}:${m.res.sb}</span>`):
+      isLive(m)?'<span class="tag live">LIVE</span>':'<span style="color:var(--muted)">—</span>';
+    return `<tr><td><b>${p.dd}.${p.mm}.${p.yy}</b></td><td>${p.wd}</td><td>${p.time} ЕКБ</td>
+      <td>${m.stage}</td><td>${nameCell(a,m.a)}<div style="height:4px"></div>${nameCell(b,m.b)}</td>
+      <td>${sc}</td><td>BO${m.bo}</td><td><a href="${TWITCH}" target="_blank" rel="noopener">Twitch ↗</a></td></tr>`;}).join("");
+  $("#schedBody").innerHTML=rows||'<tr><td colspan="8" style="color:var(--muted)">Нет матчей</td></tr>';
+}
+function renderResults(){
+  $("#resBody").innerHTML=MATCHES.filter(m=>m.res).map(m=>{
+    const[a,b]=participants(m);
+    const sc=m.res.sa==null?'<span style="color:var(--muted)">счёт уточняется</span>':`<span class="sc-b">${m.res.sa}:${m.res.sb}</span>`;
+    return `<tr><td>${fmtFull(m)}</td><td>${m.stage}</td>
+      <td>${nameCell(a,m.a)}<div style="height:4px"></div>${nameCell(b,m.b)}</td>
+      <td>${sc}</td><td><span class="t-team">${logo(m.res.w)}<b>${esc(TEAMS[m.res.w].name)}</b></span></td></tr>`;}).join("");
+}
+function renderTeams(){
+  $("#teamsGrid").innerHTML=Object.keys(TEAMS).map(id=>{
+    const t=TEAMS[id],[cls,lbl]=statusOf(id),avg=avgMMR(id);
+    const list=t.players.length?t.players.map(([n,mm])=>`<li><span>${esc(n)}</span><span>${mm?mm:"—"}</span></li>`).join("")
+      :'<li><span style="color:var(--muted)">Состав уточняется</span><span>—</span></li>';
+    return `<div class="tcard"><div class="th">${logo(id)}<div><b>${esc(t.name)}</b><span class="st ${cls}">${lbl}</span></div></div>
+      <ul class="plist">${list}</ul>
+      <div class="tstat"><div><b>${avg||"—"}</b>средний MMR</div><div><b>${losses(id)}</b>поражений</div>
+      <div><b>${MATCHES.filter(m=>m.res&&m.res.w===id).length}</b>побед</div></div></div>`;}).join("");
+}
+
+/* ================== ТАЙМЕРЫ / СТРИП ================== */
+function nextMatch(){const n=Date.now();return MATCHES.find(m=>!m.res&&startOf(m)+3*36e5>n)||null;}
+function dur(ms){if(ms<0)ms=0;const s=Math.floor(ms/1000);
+  return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+function cdHTML(t){const u=[["дн",t.d],["час",t.h],["мин",t.m],["сек",t.s]];
+  return u.map(([l,v])=>`<div class="u"><b>${String(v).padStart(2,"0")}</b><i>${l}</i></div>`).join("");}
+function tick(){
+  const nm=nextMatch();
+  if(nm){$("#cdNext").innerHTML=cdHTML(dur(startOf(nm)-Date.now()));
+    const[a,b]=participants(nm);
+    $("#cdNextTxt").textContent=`${nm.stage}: ${(a?TEAMS[a.id].name:"TBD")} vs ${(b?TEAMS[b.id].name:"TBD")} · ${fmtFull(nm)}, ${dparts(nm).time} ЕКБ`;}
+  else{$("#cdNext").innerHTML=cdHTML(dur(0));$("#cdNextTxt").textContent="Все матчи сыграны";}
+  $("#cdFinal").innerHTML=cdHTML(dur(startOf(M.GF)-Date.now()));
+}
+function renderStrip(){
+  const live=MATCHES.find(isLive),nm=nextMatch(),el=$("#strip");
+  if(live){const[a,b]=participants(live);
+    el.innerHTML=`<span class="pulse"></span><span class="lbl">СЕЙЧАС В ЭФИРЕ</span>
+      <span class="vs">${esc(a?TEAMS[a.id].name:"TBD")} <span style="color:var(--muted)">vs</span> ${esc(b?TEAMS[b.id].name:"TBD")}</span>
+      <span class="when">${live.stage} · BO${live.bo}</span>
+      <a class="btn tw" style="margin-left:auto" href="${TWITCH}" target="_blank" rel="noopener">Смотреть трансляцию</a>`;return;}
+  if(!nm){el.innerHTML=`<span class="lbl">ТУРНИР ЗАВЕРШЁН</span><span class="when">Спасибо всем командам!</span>`;return;}
+  const[a,b]=participants(nm);
+  el.innerHTML=`<span class="lbl">${isToday(nm)?"СЕГОДНЯ В 20:00 ЕКБ":"БЛИЖАЙШИЙ МАТЧ"}</span>
+    <span class="vs">${esc(a?TEAMS[a.id].name:"TBD")} <span style="color:var(--muted)">vs</span> ${esc(b?TEAMS[b.id].name:"TBD")}</span>
+    <span class="when">${fmtFull(nm)} · ${dparts(nm).wd} · ${dparts(nm).time} ЕКБ · ${nm.stage} · BO${nm.bo}</span>
+    <a class="btn tw" style="margin-left:auto" href="${TWITCH}" target="_blank" rel="noopener">Twitch · werplish</a>
+    <a class="btn mx" href="https://max.ru/join/UC0nQnoB41VLLnhGnPRVs_P9Y1Xfb6B3X7ge2IMW6N0" target="_blank" rel="noopener">Инфа в MAX</a>`;
+}
+function renderPlayer(){
+  const p=$("#player");
+  if(location.protocol.startsWith("http")){
+    p.innerHTML=`<iframe src="https://player.twitch.tv/?channel=werplish&parent=${location.hostname}&muted=true" allowfullscreen scrolling="no"></iframe>`;
+  }else{
+    p.innerHTML=`<div class="poster"><b class="cond" style="font-size:22px">Прямой эфир · werplish</b>
+      <span style="color:var(--muted);font-size:13px">Пн–чт, 20:00 по Екатеринбургу</span>
+      <a class="btn tw" href="${TWITCH}" target="_blank" rel="noopener">Смотреть на Twitch</a></div>`;
+  }
+}
+
+/* ================== СОБЫТИЯ / СТАРТ ================== */
+function renderAll(){cleanup();renderBracket();renderPredict();renderChamp();renderSchedule();renderResults();renderTeams();renderStrip();tick();}
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-pick]");
+  if(p&&!p.disabled){const m=p.dataset.pick,t=p.dataset.team;
+    picks[m]=picks[m]===t?undefined:t;if(!picks[m])delete picks[m];
+    store.set("picks",picks);renderAll();toast(picks[m]?"Прогноз сохранён ✓":"Прогноз снят");return;}
+  const c=e.target.closest("[data-champ]");
+  if(c){champVote=champVote===c.dataset.champ?null:c.dataset.champ;store.set("champ",champVote);renderChamp();
+    toast(champVote?"Голос за чемпиона учтён ✓":"Голос снят");return;}
+  const f=e.target.closest("[data-filter]");
+  if(f){filter=f.dataset.filter;$$(".fbtn").forEach(b=>b.classList.toggle("on",b===f));renderSchedule();}
+});
+$("#resetPicks").addEventListener("click",()=>{picks={};champVote=null;store.set("picks",{});store.set("champ",null);renderAll();toast("Прогнозы сброшены");});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawWires,120)});
+renderPlayer();renderAll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWires);
+setInterval(tick,1000);
+setInterval(()=>{renderStrip();renderBracket();renderPredict();renderSchedule();},60000);
+</script>
+</body>
+</html>
